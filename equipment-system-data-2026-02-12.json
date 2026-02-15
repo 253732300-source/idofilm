@@ -1,0 +1,439 @@
+{
+  "users": [
+    "admin"
+  ],
+  "currentUser": "admin",
+  "data": {
+    "admin": {
+      "equipment": [
+        {
+          "id": "1770880277625",
+          "name": "A7S3",
+          "category": "相机",
+          "serialNumber": "",
+          "status": "available"
+        },
+        {
+          "id": "1770881535562",
+          "name": "A7M5",
+          "category": "相机",
+          "serialNumber": "",
+          "status": "available"
+        },
+        {
+          "id": "1770883512946",
+          "name": "RS4 PRO",
+          "category": "稳定器",
+          "serialNumber": "",
+          "status": "available",
+          "accessories": [
+            "小三脚架1个，电池1个，快装板1个，提手1个"
+          ]
+        }
+      ],
+      "tasks": [
+        {
+          "id": "1770880977866",
+          "name": "2026-3-12 婚礼拍摄",
+          "date": "2026-02-13",
+          "description": "",
+          "status": "completed",
+          "equipment": [
+            "1770883512946"
+          ]
+        }
+      ],
+      "history": [
+        {
+          "id": "1770880285538",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:11:25",
+          "user": "admin",
+          "note": "状态从all变更为可用"
+        },
+        {
+          "id": "1770880445358",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:14:05",
+          "user": "admin",
+          "note": "状态从可用变更为使用中"
+        },
+        {
+          "id": "1770880446695",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "maintenance",
+          "timestamp": "2026/2/12 15:14:06",
+          "user": "admin",
+          "note": "状态从使用中变更为维护中"
+        },
+        {
+          "id": "1770880449092",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:14:09",
+          "user": "admin",
+          "note": "状态从维护中变更为使用中"
+        },
+        {
+          "id": "1770880450551",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:14:10",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770880451750",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "maintenance",
+          "timestamp": "2026/2/12 15:14:11",
+          "user": "admin",
+          "note": "状态从可用变更为维护中"
+        },
+        {
+          "id": "1770880453585",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:14:13",
+          "user": "admin",
+          "note": "状态从维护中变更为可用"
+        },
+        {
+          "id": "1770880977867",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:22:57",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12\""
+        },
+        {
+          "id": "1770880996741",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:23:16",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12\" 释放"
+        },
+        {
+          "id": "1770881603060",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:33:23",
+          "user": "admin",
+          "note": "状态从all变更为可用"
+        },
+        {
+          "id": "1770881607584",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:33:27",
+          "user": "admin",
+          "note": "状态从可用变更为使用中"
+        },
+        {
+          "id": "1770881609065",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "maintenance",
+          "timestamp": "2026/2/12 15:33:29",
+          "user": "admin",
+          "note": "状态从使用中变更为维护中"
+        },
+        {
+          "id": "1770881610462",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:33:30",
+          "user": "admin",
+          "note": "状态从维护中变更为可用"
+        },
+        {
+          "id": "1770881626110",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:33:46",
+          "user": "admin",
+          "note": "状态从可用变更为使用中"
+        },
+        {
+          "id": "1770881627840",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:33:47",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770881653675",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:34:13",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12\""
+        },
+        {
+          "id": "1770881911770",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:38:31",
+          "user": "admin",
+          "note": "任务 \"2026-3-12 婚礼拍摄\" 完成，器材释放"
+        },
+        {
+          "id": "1770882046215",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:40:46",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770882057535",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:40:57",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12 婚礼拍摄\" 释放"
+        },
+        {
+          "id": "1770882077447",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:41:17",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770882090131",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:41:30",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12 婚礼拍摄\" 释放"
+        },
+        {
+          "id": "1770882276099",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:44:36",
+          "user": "admin",
+          "note": "分配到任务 \"2026-5-1 婚礼拍摄\""
+        },
+        {
+          "id": "1770882281207",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:44:41",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770882295041",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:44:55",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770882297456",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:44:57",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770882337309",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:45:37",
+          "user": "admin",
+          "note": "状态从可用变更为使用中"
+        },
+        {
+          "id": "1770882347419",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:45:47",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770882353044",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:45:53",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12 婚礼拍摄\" 中移除"
+        },
+        {
+          "id": "1770882354893",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:45:54",
+          "user": "admin",
+          "note": "从任务 \"2026-5-1 婚礼拍摄\" 中移除"
+        },
+        {
+          "id": "1770882424860",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:47:04",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770882446858",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "borrow",
+          "timestamp": "2026/2/12 15:47:26",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770882491568",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 15:48:11",
+          "user": "admin",
+          "note": "任务 \"2026-3-12 婚礼拍摄\" 完成，器材释放"
+        },
+        {
+          "id": "1770882491569",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 15:48:11",
+          "user": "admin",
+          "note": "任务 \"2026-3-12 婚礼拍摄\" 完成，器材释放"
+        },
+        {
+          "id": "1770883525728",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "borrow",
+          "timestamp": "2026/2/12 16:05:25",
+          "user": "admin",
+          "note": "状态从all变更为使用中"
+        },
+        {
+          "id": "1770883526821",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "return",
+          "timestamp": "2026/2/12 16:05:26",
+          "user": "admin",
+          "note": "状态从使用中变更为可用"
+        },
+        {
+          "id": "1770883528145",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "borrow",
+          "timestamp": "2026/2/12 16:05:28",
+          "user": "admin",
+          "note": "状态从可用变更为使用中"
+        },
+        {
+          "id": "1770883529905",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "maintenance",
+          "timestamp": "2026/2/12 16:05:29",
+          "user": "admin",
+          "note": "状态从使用中变更为维护中"
+        },
+        {
+          "id": "1770883531355",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "return",
+          "timestamp": "2026/2/12 16:05:31",
+          "user": "admin",
+          "note": "状态从维护中变更为可用"
+        },
+        {
+          "id": "1770883667647",
+          "equipmentId": "1770881535562",
+          "equipmentName": "A7M5",
+          "action": "return",
+          "timestamp": "2026/2/12 16:07:47",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12 婚礼拍摄\" 中移除"
+        },
+        {
+          "id": "1770883668855",
+          "equipmentId": "1770880277625",
+          "equipmentName": "A7S3",
+          "action": "return",
+          "timestamp": "2026/2/12 16:07:48",
+          "user": "admin",
+          "note": "从任务 \"2026-3-12 婚礼拍摄\" 中移除"
+        },
+        {
+          "id": "1770884169215",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "borrow",
+          "timestamp": "2026/2/12 16:16:09",
+          "user": "admin",
+          "note": "分配到任务 \"2026-3-12 婚礼拍摄\""
+        },
+        {
+          "id": "1770884214081",
+          "equipmentId": "1770883512946",
+          "equipmentName": "RS4 PRO",
+          "action": "return",
+          "timestamp": "2026/2/12 16:16:54",
+          "user": "admin",
+          "note": "任务 \"2026-3-12 婚礼拍摄\" 完成，器材释放"
+        }
+      ],
+      "maintenance": [],
+      "categories": [
+        "相机",
+        "电池",
+        "内存卡",
+        "镜头",
+        "三脚架",
+        "稳定器",
+        "灯光",
+        "音频设备"
+      ]
+    }
+  }
+}

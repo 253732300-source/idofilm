@@ -1,0 +1,2552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>婚礼摄像器材登记系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #3498db;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background-color: rgba(255,255,255,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+        }
+
+        .user-info span {
+            font-weight: 600;
+        }
+
+        /* 主内容区 */
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* 页面标题 */
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #2c3e50;
+        }
+
+        /* 卡片式布局 */
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        /* 按钮样式 */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+
+        /* 表单样式 */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        /* 表格样式 */
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .table th,
+        .table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .table tr:hover {
+            background-color: #f8f9fa;
+        }
+
+        /* 状态选择下拉菜单样式 */
+        .status-select {
+            padding: 0.4rem 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .status-select.status-available {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+
+        .status-select.status-in-use {
+            background-color: #cce7ff;
+            color: #004085;
+            border-color: #b8daff;
+        }
+
+        .status-select.status-maintenance {
+            background-color: #fff3cd;
+            color: #856404;
+            border-color: #ffeaa7;
+        }
+
+        .status-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        /* 任务选择下拉菜单样式 */
+        .task-select {
+            padding: 0.375rem 0.75rem;
+            border: 1px solid #ced4da;
+            border-radius: 0.25rem;
+            background-color: #fff;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #495057;
+            transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+        }
+
+        .task-select:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            .status-select,
+            .task-select {
+                width: 100%;
+            }
+        }
+
+        /* 状态标签 */
+        .status-badge {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-available {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-in-use {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+
+        .status-maintenance {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+
+        .status-in-progress {
+            background-color: #cce7ff;
+            color: #004085;
+        }
+
+        /* 网格布局 */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        /* 统计卡片 */
+        .stat-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-2px);
+        }
+
+        .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #3498db;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-card .stat-label {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 15% auto;
+            padding: 2rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            animation: slideIn 0.3s ease;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .close {
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        /* 动画 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .container {
+                margin: 1rem auto;
+            }
+
+            .page-title {
+                font-size: 1.5rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* 拖拽样式 */
+        .draggable {
+            cursor: grab;
+            user-select: none;
+        }
+
+        .draggable:active {
+            cursor: grabbing;
+        }
+
+        .dropzone {
+            min-height: 100px;
+            border: 2px dashed #ddd;
+            border-radius: 4px;
+            padding: 1rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .dropzone.active {
+            border-color: #3498db;
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        /* 二维码样式 */
+        .qr-code {
+            margin: 1rem 0;
+            text-align: center;
+        }
+
+        .qr-code img {
+            max-width: 200px;
+            height: auto;
+        }
+
+        /* 标签页 */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab {
+            padding: 0.8rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .tab.active {
+            border-bottom-color: #3498db;
+            color: #3498db;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* 搜索和筛选 */
+        .filter-bar {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        /* 通知提示 */
+        .notification {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            padding: 1rem 1.5rem;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            z-index: 3000;
+            animation: slideInRight 0.3s ease;
+        }
+
+        .notification.success {
+            background-color: #28a745;
+        }
+
+        .notification.error {
+            background-color: #dc3545;
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* 加载动画 */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <h1>婚礼摄像器材登记系统</h1>
+        <div class="nav-links">
+            <a href="#" data-page="dashboard">首页</a>
+            <a href="#" data-page="equipment">器材管理</a>
+            <a href="#" data-page="tasks">任务管理</a>
+            <a href="#" data-page="history">借用记录</a>
+            <a href="#" data-page="maintenance">维护记录</a>
+            <a href="#" data-page="settings">设置</a>
+        </div>
+        <div class="user-info">
+            <span id="current-user">管理员</span>
+            <button class="btn btn-secondary" id="user-menu-btn">切换用户</button>
+        </div>
+    </nav>
+
+    <!-- 主内容区 -->
+    <div class="container">
+        <!-- 首页/仪表盘 -->
+        <div id="dashboard-page" class="page-content">
+            <h1 class="page-title">仪表盘</h1>
+            
+            <!-- 统计卡片 -->
+            <div class="grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-equipment">0</div>
+                    <div class="stat-label">总器材数</div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid #28a745;">
+                    <div class="stat-number" id="available-equipment" style="color: #28a745;">0</div>
+                    <div class="stat-label">可用器材</div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid #007bff;">
+                    <div class="stat-number" id="in-use-equipment" style="color: #007bff;">0</div>
+                    <div class="stat-label">使用中器材</div>
+                </div>
+                <div class="stat-card" style="border-left: 4px solid #ffc107;">
+                    <div class="stat-number" id="maintenance-equipment" style="color: #ffc107;">0</div>
+                    <div class="stat-label">维护中器材</div>
+                </div>
+            </div>
+
+            <!-- 最近任务 -->
+            <div class="card">
+                <h2>最近任务</h2>
+                <div id="recent-tasks">
+                    <p>暂无任务</p>
+                </div>
+            </div>
+
+            <!-- 最近借用记录 -->
+            <div class="card">
+                <h2>最近借用记录</h2>
+                <div id="recent-history">
+                    <p>暂无借用记录</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 器材管理页面 -->
+        <div id="equipment-page" class="page-content" style="display: none;">
+            <h1 class="page-title">器材管理</h1>
+            
+            <!-- 添加器材按钮 -->
+            <button class="btn btn-primary" id="add-equipment-btn">添加器材</button>
+            <button class="btn btn-secondary" onclick="app.showCategoryManagementModal()">管理类别</button>
+            
+            <!-- 器材类别筛选 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="equipment-category">类别筛选</label>
+                    <select id="equipment-category" class="form-control">
+                        <option value="all">所有类别</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="equipment-status">状态筛选</label>
+                    <select id="equipment-status" class="form-control">
+                        <option value="all">所有状态</option>
+                        <option value="available">可用</option>
+                        <option value="in-use">使用中</option>
+                        <option value="maintenance">维护中</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- 器材列表 -->
+            <div class="card">
+                <h2>器材列表</h2>
+                <table class="table" id="equipment-table">
+                    <thead>
+                        <tr>
+                            <th>名称</th>
+                            <th>类别</th>
+                            <th>序列号</th>
+                            <th>状态</th>
+                            <th>附加小辅件</th>
+                            <th>所属任务</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="7" style="text-align: center;">暂无器材</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 任务管理页面 -->
+        <div id="tasks-page" class="page-content" style="display: none;">
+            <h1 class="page-title">任务管理</h1>
+            
+            <!-- 添加任务按钮 -->
+            <button class="btn btn-primary" id="add-task-btn">添加任务</button>
+            
+            <!-- 任务列表 -->
+            <div class="card">
+                <h2>任务列表</h2>
+                <table class="table" id="tasks-table">
+                    <thead>
+                        <tr>
+                            <th>任务名称</th>
+                            <th>日期</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="4" style="text-align: center;">暂无任务</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 借用记录页面 -->
+        <div id="history-page" class="page-content" style="display: none;">
+            <h1 class="page-title">借用记录</h1>
+            
+            <!-- 筛选条件 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label for="history-equipment">器材</label>
+                    <select id="history-equipment" class="form-control">
+                        <option value="all">所有器材</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="history-action">操作类型</label>
+                    <select id="history-action" class="form-control">
+                        <option value="all">所有操作</option>
+                        <option value="borrow">借出</option>
+                        <option value="return">归还</option>
+                    </select>
+                </div>
+            </div>
+            
+            <!-- 借用记录列表 -->
+            <div class="card">
+                <h2>借用记录</h2>
+                <div id="history-list">
+                    <p>暂无借用记录</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 维护记录页面 -->
+        <div id="maintenance-page" class="page-content" style="display: none;">
+            <h1 class="page-title">维护记录</h1>
+            
+            <!-- 添加维护记录按钮 -->
+            <button class="btn btn-primary" id="add-maintenance-btn">添加维护记录</button>
+            
+            <!-- 维护记录列表 -->
+            <div class="card">
+                <h2>维护记录</h2>
+                <table class="table" id="maintenance-table">
+                    <thead>
+                        <tr>
+                            <th>器材</th>
+                            <th>维护日期</th>
+                            <th>维护内容</th>
+                            <th>状态</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="5" style="text-align: center;">暂无维护记录</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 设置页面 -->
+        <div id="settings-page" class="page-content" style="display: none;">
+            <h1 class="page-title">设置</h1>
+            
+            <!-- 用户管理 -->
+            <div class="card">
+                <h2>用户管理</h2>
+                <button class="btn btn-primary" id="add-user-btn">添加用户</button>
+                <table class="table" id="users-table">
+                    <thead>
+                        <tr>
+                            <th>用户名</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>管理员</td>
+                            <td>
+                                <button class="btn btn-secondary">切换</button>
+                                <button class="btn btn-danger" disabled>删除</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- 数据管理 -->
+            <div class="card">
+                <h2>数据管理</h2>
+                <button class="btn btn-secondary" id="export-data-btn">导出数据</button>
+                <button class="btn btn-secondary" id="import-data-btn">导入数据</button>
+                <input type="file" id="import-file" style="display: none;" accept=".json">
+            </div>
+            
+            <!-- 器材类别管理 -->
+            <div class="card">
+                <h2>器材类别管理</h2>
+                <button class="btn btn-primary" id="add-category-btn">添加类别</button>
+                <div id="categories-list">
+                    <p>暂无自定义类别</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态框 -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">添加器材</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div id="modal-body">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 数据存储管理
+        class DataManager {
+            constructor() {
+                this.currentUser = 'admin';
+                this.init();
+            }
+
+            init() {
+                // 初始化默认数据
+                if (!localStorage.getItem('equipmentSystem')) {
+                    const defaultData = {
+                        users: ['admin'],
+                        currentUser: 'admin',
+                        data: {
+                            admin: {
+                                equipment: [],
+                                tasks: [],
+                                history: [],
+                                maintenance: [],
+                                categories: ['相机', '镜头', '三脚架', '灯光', '音频设备']
+                            }
+                        }
+                    };
+                    localStorage.setItem('equipmentSystem', JSON.stringify(defaultData));
+                }
+                this.loadData();
+            }
+
+            loadData() {
+                const data = JSON.parse(localStorage.getItem('equipmentSystem'));
+                this.currentUser = data.currentUser;
+                return data;
+            }
+
+            saveData(data) {
+                localStorage.setItem('equipmentSystem', JSON.stringify(data));
+            }
+
+            getUserData() {
+                const data = this.loadData();
+                return data.data[this.currentUser] || {
+                    equipment: [],
+                    tasks: [],
+                    history: [],
+                    maintenance: [],
+                    categories: ['相机', '镜头', '三脚架', '灯光', '音频设备']
+                };
+            }
+
+            saveUserData(userData) {
+                const data = this.loadData();
+                data.data[this.currentUser] = userData;
+                this.saveData(data);
+            }
+
+            switchUser(user) {
+                const data = this.loadData();
+                data.currentUser = user;
+                this.currentUser = user;
+                this.saveData(data);
+                this.updateCurrentUserDisplay();
+                this.renderAllPages();
+            }
+
+            addUser(user) {
+                const data = this.loadData();
+                if (!data.users.includes(user)) {
+                    data.users.push(user);
+                    data.data[user] = {
+                        equipment: [],
+                        tasks: [],
+                        history: [],
+                        maintenance: [],
+                        categories: ['相机', '镜头', '三脚架', '灯光', '音频设备']
+                    };
+                    this.saveData(data);
+                    return true;
+                }
+                return false;
+            }
+
+            deleteUser(user) {
+                if (user === 'admin') return false;
+                const data = this.loadData();
+                const index = data.users.indexOf(user);
+                if (index > -1) {
+                    data.users.splice(index, 1);
+                    delete data.data[user];
+                    if (this.currentUser === user) {
+                        this.switchUser('admin');
+                    }
+                    this.saveData(data);
+                    return true;
+                }
+                return false;
+            }
+
+            updateCurrentUserDisplay() {
+                document.getElementById('current-user').textContent = this.currentUser;
+            }
+        }
+
+        // 主应用
+        class EquipmentSystem {
+            constructor() {
+                this.dataManager = new DataManager();
+                this.initEventListeners();
+                this.renderAllPages();
+            }
+
+            initEventListeners() {
+                // 页面导航
+                document.querySelectorAll('.nav-links a').forEach(link => {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        const page = e.target.dataset.page;
+                        this.showPage(page);
+                    });
+                });
+
+                // 模态框关闭
+                document.querySelector('.modal .close').addEventListener('click', () => {
+                    this.closeModal();
+                });
+
+                // 点击模态框外部关闭
+                window.addEventListener('click', (e) => {
+                    const modal = document.getElementById('modal');
+                    if (e.target === modal) {
+                        this.closeModal();
+                    }
+                });
+
+                // 用户菜单按钮
+                document.getElementById('user-menu-btn').addEventListener('click', () => {
+                    this.showUserMenu();
+                });
+
+                // 添加器材按钮
+                document.getElementById('add-equipment-btn').addEventListener('click', () => {
+                    this.showAddEquipmentModal();
+                });
+
+                // 添加任务按钮
+                document.getElementById('add-task-btn').addEventListener('click', () => {
+                    this.showAddTaskModal();
+                });
+
+                // 添加维护记录按钮
+                document.getElementById('add-maintenance-btn').addEventListener('click', () => {
+                    this.showAddMaintenanceModal();
+                });
+
+                // 添加用户按钮
+                document.getElementById('add-user-btn').addEventListener('click', () => {
+                    this.showAddUserModal();
+                });
+
+                // 导出数据按钮
+                document.getElementById('export-data-btn').addEventListener('click', () => {
+                    this.exportData();
+                });
+
+                // 导入数据按钮
+                document.getElementById('import-data-btn').addEventListener('click', () => {
+                    document.getElementById('import-file').click();
+                });
+
+                // 导入文件选择
+                document.getElementById('import-file').addEventListener('change', (e) => {
+                    this.importData(e.target.files[0]);
+                });
+
+                // 添加类别按钮
+                document.getElementById('add-category-btn').addEventListener('click', () => {
+                    this.showAddCategoryModal();
+                });
+
+                // 器材筛选
+                document.getElementById('equipment-category').addEventListener('change', () => {
+                    this.renderEquipmentList();
+                });
+
+                document.getElementById('equipment-status').addEventListener('change', () => {
+                    this.renderEquipmentList();
+                });
+
+                // 历史记录筛选
+                document.getElementById('history-equipment').addEventListener('change', () => {
+                    this.renderHistoryList();
+                });
+
+                document.getElementById('history-action').addEventListener('change', () => {
+                    this.renderHistoryList();
+                });
+            }
+
+            showPage(page) {
+                // 隐藏所有页面
+                document.querySelectorAll('.page-content').forEach(content => {
+                    content.style.display = 'none';
+                });
+                // 显示选中页面
+                document.getElementById(`${page}-page`).style.display = 'block';
+                // 重新渲染页面内容
+                this.renderPage(page);
+            }
+
+            renderPage(page) {
+                switch (page) {
+                    case 'dashboard':
+                        this.renderDashboard();
+                        break;
+                    case 'equipment':
+                        this.renderEquipmentList();
+                        break;
+                    case 'tasks':
+                        this.renderTasksList();
+                        break;
+                    case 'history':
+                        this.renderHistoryList();
+                        break;
+                    case 'maintenance':
+                        this.renderMaintenanceList();
+                        break;
+                    case 'settings':
+                        this.renderSettings();
+                        break;
+                }
+            }
+
+            renderAllPages() {
+                this.renderDashboard();
+                this.renderEquipmentList();
+                this.renderTasksList();
+                this.renderHistoryList();
+                this.renderMaintenanceList();
+                this.renderSettings();
+            }
+
+            renderDashboard() {
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment;
+                const tasks = userData.tasks;
+                const history = userData.history;
+
+                // 统计数据
+                document.getElementById('total-equipment').textContent = equipment.length;
+                document.getElementById('available-equipment').textContent = equipment.filter(e => e.status === 'available').length;
+                document.getElementById('in-use-equipment').textContent = equipment.filter(e => e.status === 'in-use').length;
+                document.getElementById('maintenance-equipment').textContent = equipment.filter(e => e.status === 'maintenance').length;
+
+                // 最近任务
+                const recentTasks = tasks.slice(-5).reverse();
+                const tasksContainer = document.getElementById('recent-tasks');
+                if (recentTasks.length > 0) {
+                    tasksContainer.innerHTML = `
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>任务名称</th>
+                                    <th>日期</th>
+                                    <th>状态</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${recentTasks.map(task => `
+                                    <tr>
+                                        <td>${task.name}</td>
+                                        <td>${task.date}</td>
+                                        <td>
+                                <select class="status-select status-${task.status}" data-id="${task.id}" onchange="app.updateTaskStatus('${task.id}', this.value)">
+                                    <option value="pending" ${task.status === 'pending' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">待处理</option>
+                                    <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">进行中</option>
+                                    <option value="completed" ${task.status === 'completed' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">已完成</option>
+                                </select>
+                            </td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    tasksContainer.innerHTML = '<p>暂无任务</p>';
+                }
+
+                // 最近借用记录
+                const recentHistory = history.slice(-5).reverse();
+                const historyContainer = document.getElementById('recent-history');
+                if (recentHistory.length > 0) {
+                    historyContainer.innerHTML = `
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>器材</th>
+                                    <th>操作</th>
+                                    <th>时间</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${recentHistory.map(record => `
+                                    <tr>
+                                        <td>${record.equipmentName}</td>
+                                        <td><span class="status-badge ${record.action === 'borrow' ? 'status-in-use' : 'status-available'}">${record.action === 'borrow' ? '借出' : '归还'}</span></td>
+                                        <td>${record.timestamp}</td>
+                                    </tr>
+                                `).join('')}
+                            </tbody>
+                        </table>
+                    `;
+                } else {
+                    historyContainer.innerHTML = '<p>暂无借用记录</p>';
+                }
+            }
+
+            renderEquipmentList() {
+                const userData = this.dataManager.getUserData();
+                let equipment = userData.equipment;
+                const categories = userData.categories;
+
+                // 更新类别下拉框
+                const categorySelect = document.getElementById('equipment-category');
+                categorySelect.innerHTML = '<option value="all">所有类别</option>';
+                categories.forEach(category => {
+                    categorySelect.innerHTML += `<option value="${category}">${category}</option>`;
+                });
+
+                // 筛选
+                const selectedCategory = document.getElementById('equipment-category').value;
+                const selectedStatus = document.getElementById('equipment-status').value;
+
+                if (selectedCategory !== 'all') {
+                    equipment = equipment.filter(e => e.category === selectedCategory);
+                }
+
+                if (selectedStatus !== 'all') {
+                    equipment = equipment.filter(e => e.status === selectedStatus);
+                }
+
+                // 渲染器材列表
+                const tableBody = document.querySelector('#equipment-table tbody');
+                if (equipment.length > 0) {
+                    tableBody.innerHTML = equipment.map(item => {
+                        // 查找包含该器材的任务
+                        const assignedTask = userData.tasks.find(task => 
+                            task.equipment && task.equipment.includes(item.id)
+                        );
+                        // 获取附加小辅件
+                        const accessories = item.accessories && item.accessories.length > 0 ? item.accessories.join(', ') : '无';
+                        return `
+                        <tr>
+                            <td>${item.name}</td>
+                            <td>${item.category}</td>
+                            <td>${item.serialNumber}</td>
+                            <td>
+                                <select class="status-select status-${item.status}" data-id="${item.id}" onchange="app.updateEquipmentStatus('${item.id}', this.value)">
+                                    <option value="available" ${item.status === 'available' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">可用</option>
+                                    <option value="in-use" ${item.status === 'in-use' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">使用中</option>
+                                    <option value="maintenance" ${item.status === 'maintenance' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">维护中</option>
+                                </select>
+                            </td>
+                            <td>${accessories}</td>
+                            <td>
+                                <select class="task-select" data-id="${item.id}" onchange="app.updateEquipmentTask('${item.id}', this.value)">
+                                    <option value="" ${!assignedTask ? 'selected' : ''}>无</option>
+                                    ${userData.tasks.map(task => `
+                                        <option value="${task.id}" ${assignedTask && assignedTask.id === task.id ? 'selected' : ''}>${task.name}</option>
+                                    `).join('')}
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn btn-secondary" onclick="app.editEquipment('${item.id}')">编辑</button>
+                                <button class="btn btn-danger" onclick="app.deleteEquipment('${item.id}')">删除</button>
+                                <button class="btn btn-primary" onclick="app.viewEquipmentQR('${item.id}')">二维码</button>
+                            </td>
+                        </tr>
+                    `;
+                    }).join('');
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="7" style="text-align: center;">暂无器材</td></tr>';
+                }
+
+                // 更新历史记录器材下拉框
+                const historyEquipmentSelect = document.getElementById('history-equipment');
+                historyEquipmentSelect.innerHTML = '<option value="all">所有器材</option>';
+                equipment.forEach(item => {
+                    historyEquipmentSelect.innerHTML += `<option value="${item.id}">${item.name}</option>`;
+                });
+            }
+
+            renderTasksList() {
+                const userData = this.dataManager.getUserData();
+                const tasks = userData.tasks;
+
+                const tableBody = document.querySelector('#tasks-table tbody');
+                if (tasks.length > 0) {
+                    tableBody.innerHTML = tasks.map(task => `
+                        <tr>
+                            <td>${task.name}</td>
+                            <td>${task.date}</td>
+                            <td>
+                                <select class="status-select status-${task.status}" data-id="${task.id}" onchange="app.updateTaskStatus('${task.id}', this.value)">
+                                    <option value="pending" ${task.status === 'pending' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">待处理</option>
+                                    <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">进行中</option>
+                                    <option value="completed" ${task.status === 'completed' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">已完成</option>
+                                </select>
+                            </td>
+                            <td>
+                                <button class="btn btn-secondary" onclick="app.editTask('${task.id}')">编辑</button>
+                                <button class="btn btn-danger" onclick="app.deleteTask('${task.id}')">删除</button>
+                                <button class="btn btn-primary" onclick="app.viewTaskDetails('${task.id}')">详情</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="4" style="text-align: center;">暂无任务</td></tr>';
+                }
+            }
+
+            renderHistoryList() {
+                const userData = this.dataManager.getUserData();
+                let history = userData.history;
+
+                // 筛选
+                const selectedEquipment = document.getElementById('history-equipment').value;
+                const selectedAction = document.getElementById('history-action').value;
+
+                if (selectedEquipment !== 'all') {
+                    history = history.filter(record => record.equipmentId === selectedEquipment);
+                }
+
+                if (selectedAction !== 'all') {
+                    history = history.filter(record => record.action === selectedAction);
+                }
+
+                // 渲染借用记录
+                const historyContainer = document.getElementById('history-list');
+                if (history.length > 0) {
+                    historyContainer.innerHTML = history.map(record => `
+                        <div class="card">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                                <div>
+                                    <h3>${record.equipmentName}</h3>
+                                    <p><strong>操作:</strong> ${record.action === 'borrow' ? '借出' : '归还'}</p>
+                                    <p><strong>时间:</strong> ${record.timestamp}</p>
+                                    <p><strong>备注:</strong> ${record.note || '无'}</p>
+                                </div>
+                                <span class="status-badge ${record.action === 'borrow' ? 'status-in-use' : 'status-available'}">
+                                    ${record.action === 'borrow' ? '借出' : '归还'}
+                                </span>
+                            </div>
+                            <button class="btn btn-danger" style="margin-top: 1rem;" onclick="app.deleteHistory('${record.id}')">删除</button>
+                        </div>
+                    `).join('');
+                } else {
+                    historyContainer.innerHTML = '<p>暂无借用记录</p>';
+                }
+            }
+
+            renderMaintenanceList() {
+                const userData = this.dataManager.getUserData();
+                const maintenance = userData.maintenance;
+
+                const tableBody = document.querySelector('#maintenance-table tbody');
+                if (maintenance.length > 0) {
+                    tableBody.innerHTML = maintenance.map(record => `
+                        <tr>
+                            <td>${record.equipmentName}</td>
+                            <td>${record.date}</td>
+                            <td>${record.content}</td>
+                            <td><span class="status-badge status-${record.status}">${this.getStatusText(record.status)}</span></td>
+                            <td>
+                                <button class="btn btn-secondary" onclick="app.editMaintenance('${record.id}')">编辑</button>
+                                <button class="btn btn-danger" onclick="app.deleteMaintenance('${record.id}')">删除</button>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else {
+                    tableBody.innerHTML = '<tr><td colspan="5" style="text-align: center;">暂无维护记录</td></tr>';
+                }
+            }
+
+            renderSettings() {
+                const data = this.dataManager.loadData();
+                const users = data.users;
+                const userData = this.dataManager.getUserData();
+                const categories = userData.categories;
+
+                // 渲染用户列表
+                const usersTableBody = document.querySelector('#users-table tbody');
+                usersTableBody.innerHTML = users.map(user => `
+                    <tr>
+                        <td>${user}</td>
+                        <td>
+                            <button class="btn btn-secondary" onclick="app.switchUser('${user}')">切换</button>
+                            <button class="btn btn-danger" ${user === 'admin' ? 'disabled' : `onclick="app.deleteUser('${user}')"`}>删除</button>
+                        </td>
+                    </tr>
+                `).join('');
+
+                // 渲染类别列表
+                const categoriesList = document.getElementById('categories-list');
+                if (categories.length > 0) {
+                    categoriesList.innerHTML = `
+                        <ul style="list-style: none; padding: 0;">
+                            ${categories.map(category => `
+                                <li style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid #ddd;">
+                                    <span>${category}</span>
+                                    <button class="btn btn-danger" onclick="app.deleteCategory('${category}')">删除</button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    `;
+                } else {
+                    categoriesList.innerHTML = '<p>暂无自定义类别</p>';
+                }
+            }
+
+            showModal(title, content, onSubmit) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-body').innerHTML = content;
+                document.getElementById('modal').style.display = 'block';
+
+                // 添加表单提交事件
+                const form = document.querySelector('#modal-body form');
+                if (form) {
+                    form.onsubmit = (e) => {
+                        e.preventDefault();
+                        onSubmit();
+                        this.closeModal();
+                    };
+                }
+            }
+
+            closeModal() {
+                document.getElementById('modal').style.display = 'none';
+            }
+
+            showAddEquipmentModal() {
+                const userData = this.dataManager.getUserData();
+                const categories = userData.categories;
+
+                const content = `
+                    <form>
+                        <div class="form-group">
+                            <label for="equipment-name">器材名称</label>
+                            <input type="text" id="equipment-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="equipment-category">类别</label>
+                            <select id="equipment-category" required>
+                                ${categories.map(category => `<option value="${category}">${category}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="equipment-serial">序列号</label>
+                            <input type="text" id="equipment-serial">
+                        </div>
+                        <div class="form-group">
+                            <label for="equipment-status">状态</label>
+                            <select id="equipment-status" required>
+                                <option value="available">可用</option>
+                                <option value="in-use">使用中</option>
+                                <option value="maintenance">维护中</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="equipment-accessories">附加小辅件（用逗号分隔）</label>
+                            <input type="text" id="equipment-accessories" placeholder="例如：电池,充电器,存储卡">
+                        </div>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </form>
+                `;
+
+                this.showModal('添加器材', content, () => {
+                    this.addEquipment();
+                });
+            }
+
+            addEquipment() {
+                const name = document.getElementById('equipment-name').value;
+                const category = document.getElementById('equipment-category').value;
+                const serialNumber = document.getElementById('equipment-serial').value;
+                const status = document.getElementById('equipment-status').value;
+                const accessoriesInput = document.getElementById('equipment-accessories').value;
+                const accessories = accessoriesInput ? accessoriesInput.split(',').map(item => item.trim()).filter(item => item) : [];
+
+                const userData = this.dataManager.getUserData();
+                const newEquipment = {
+                    id: Date.now().toString(),
+                    name,
+                    category,
+                    serialNumber,
+                    status,
+                    accessories
+                };
+
+                userData.equipment.push(newEquipment);
+                this.dataManager.saveUserData(userData);
+                this.renderAllPages();
+                this.showNotification('器材添加成功', 'success');
+            }
+
+            editEquipment(id) {
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment.find(e => e.id === id);
+                const categories = userData.categories;
+                const accessoriesText = equipment.accessories ? equipment.accessories.join(', ') : '';
+
+                if (equipment) {
+                    const content = `
+                        <form>
+                            <input type="hidden" id="edit-equipment-id" value="${equipment.id}">
+                            <div class="form-group">
+                                <label for="edit-equipment-name">器材名称</label>
+                                <input type="text" id="edit-equipment-name" value="${equipment.name}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-equipment-category">类别</label>
+                                <select id="edit-equipment-category" required>
+                                    ${categories.map(category => `<option value="${category}" ${equipment.category === category ? 'selected' : ''}>${category}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-equipment-serial">序列号</label>
+                                <input type="text" id="edit-equipment-serial" value="${equipment.serialNumber}">
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-equipment-status">状态</label>
+                                <select id="edit-equipment-status" required>
+                                    <option value="available" ${equipment.status === 'available' ? 'selected' : ''}>可用</option>
+                                    <option value="in-use" ${equipment.status === 'in-use' ? 'selected' : ''}>使用中</option>
+                                    <option value="maintenance" ${equipment.status === 'maintenance' ? 'selected' : ''}>维护中</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-equipment-accessories">附加小辅件（用逗号分隔）</label>
+                                <input type="text" id="edit-equipment-accessories" value="${accessoriesText}" placeholder="例如：电池,充电器,存储卡">
+                            </div>
+                            <button type="submit" class="btn btn-primary">保存</button>
+                        </form>
+                    `;
+
+                    this.showModal('编辑器材', content, () => {
+                        this.updateEquipment();
+                    });
+                }
+            }
+
+            updateEquipment() {
+                const id = document.getElementById('edit-equipment-id').value;
+                const name = document.getElementById('edit-equipment-name').value;
+                const category = document.getElementById('edit-equipment-category').value;
+                const serialNumber = document.getElementById('edit-equipment-serial').value;
+                const status = document.getElementById('edit-equipment-status').value;
+                const accessoriesInput = document.getElementById('edit-equipment-accessories').value;
+                const accessories = accessoriesInput ? accessoriesInput.split(',').map(item => item.trim()).filter(item => item) : [];
+
+                const userData = this.dataManager.getUserData();
+                const equipmentIndex = userData.equipment.findIndex(e => e.id === id);
+
+                if (equipmentIndex > -1) {
+                    const oldStatus = userData.equipment[equipmentIndex].status;
+                    userData.equipment[equipmentIndex] = {
+                        ...userData.equipment[equipmentIndex],
+                        name,
+                        category,
+                        serialNumber,
+                        status,
+                        accessories
+                    };
+                    
+                    // 自动记录借用历史
+                    if (oldStatus !== status) {
+                        const historyRecord = {
+                            id: Date.now().toString(),
+                            equipmentId: id,
+                            equipmentName: name,
+                            action: status === 'in-use' ? 'borrow' : (status === 'available' ? 'return' : 'maintenance'),
+                            timestamp: new Date().toLocaleString('zh-CN'),
+                            user: this.dataManager.currentUser,
+                            note: `状态从${this.getStatusText(oldStatus)}变更为${this.getStatusText(status)}`
+                        };
+                        userData.history.push(historyRecord);
+                    }
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('器材更新成功', 'success');
+                }
+            }
+
+            deleteEquipment(id) {
+                if (confirm('确定要删除这个器材吗？')) {
+                    const userData = this.dataManager.getUserData();
+                    userData.equipment = userData.equipment.filter(e => e.id !== id);
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('器材删除成功', 'success');
+                }
+            }
+
+            updateEquipmentStatus(id, status) {
+                const userData = this.dataManager.getUserData();
+                const equipmentIndex = userData.equipment.findIndex(e => e.id === id);
+
+                if (equipmentIndex > -1) {
+                    const oldStatus = userData.equipment[equipmentIndex].status;
+                    const equipment = userData.equipment[equipmentIndex];
+                    
+                    // 更新器材状态
+                    userData.equipment[equipmentIndex] = {
+                        ...equipment,
+                        status
+                    };
+                    
+                    // 自动记录借用历史
+                    if (oldStatus !== status) {
+                        const historyRecord = {
+                            id: Date.now().toString(),
+                            equipmentId: id,
+                            equipmentName: equipment.name,
+                            action: status === 'in-use' ? 'borrow' : (status === 'available' ? 'return' : 'maintenance'),
+                            timestamp: new Date().toLocaleString('zh-CN'),
+                            user: this.dataManager.currentUser,
+                            note: `状态从${this.getStatusText(oldStatus)}变更为${this.getStatusText(status)}`
+                        };
+                        userData.history.push(historyRecord);
+                    }
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('器材状态更新成功', 'success');
+                }
+            }
+
+            viewEquipmentQR(id) {
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment.find(e => e.id === id);
+
+                if (equipment) {
+                    const qrCodeUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(JSON.stringify(equipment))}`;
+                    const content = `
+                        <div>
+                            <h3>${equipment.name}</h3>
+                            <p>类别: ${equipment.category}</p>
+                            <p>序列号: ${equipment.serialNumber}</p>
+                            <div class="qr-code">
+                                <img src="${qrCodeUrl}" alt="器材二维码">
+                            </div>
+                            <p>扫描二维码查看器材信息</p>
+                        </div>
+                    `;
+                    this.showModal('器材二维码', content);
+                }
+            }
+
+            showCategoryManagementModal() {
+                const userData = this.dataManager.getUserData();
+                const categories = userData.categories;
+
+                const content = `
+                    <div>
+                        <h3>类别管理</h3>
+                        <div style="margin-bottom: 1rem;">
+                            <input type="text" id="new-category" placeholder="输入新类别名称">
+                            <button class="btn btn-primary" onclick="app.addCategoryFromModal()">添加类别</button>
+                        </div>
+                        <div class="category-list" id="category-list">
+                            ${categories.length > 0 ? categories.map((category, index) => `
+                                <div class="category-item" draggable="true" data-index="${index}" style="display: flex; justify-content: space-between; align-items: center; padding: 0.5rem; border-bottom: 1px solid #eee; cursor: grab;">
+                                    <span>${category}</span>
+                                    <div>
+                                        <button class="btn btn-secondary" onclick="app.editCategory(${index})">编辑</button>
+                                        <button class="btn btn-danger" onclick="app.deleteCategory(${index})">删除</button>
+                                    </div>
+                                </div>
+                            `).join('') : '<p>暂无类别</p>'}
+                        </div>
+                    </div>
+                `;
+
+                this.showModal('类别管理', content);
+                
+                // 初始化拖动排序
+                setTimeout(() => {
+                    this.initCategoryDragAndDrop();
+                }, 100);
+            }
+
+            addCategoryFromModal() {
+                const newCategory = document.getElementById('new-category').value.trim();
+                if (newCategory) {
+                    const userData = this.dataManager.getUserData();
+                    if (!userData.categories.includes(newCategory)) {
+                        userData.categories.push(newCategory);
+                        this.dataManager.saveUserData(userData);
+                        this.showCategoryManagementModal();
+                        this.renderAllPages();
+                        this.showNotification('类别添加成功', 'success');
+                    } else {
+                        this.showNotification('类别已存在', 'error');
+                    }
+                }
+            }
+
+            initCategoryDragAndDrop() {
+                const categoryList = document.getElementById('category-list');
+                if (!categoryList) return;
+                
+                const categoryItems = document.querySelectorAll('.category-item');
+                
+                categoryItems.forEach(item => {
+                    item.addEventListener('dragstart', function() {
+                        this.classList.add('dragging');
+                    });
+                    
+                    item.addEventListener('dragend', function() {
+                        this.classList.remove('dragging');
+                    });
+                });
+                
+                categoryList.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    const draggingItem = document.querySelector('.dragging');
+                    const siblings = [...this.querySelectorAll('.category-item:not(.dragging)')];
+                    
+                    let nextSibling = siblings.find(sibling => {
+                        return e.clientY <= sibling.getBoundingClientRect().top + sibling.offsetHeight / 2;
+                    });
+                    
+                    this.insertBefore(draggingItem, nextSibling);
+                });
+                
+                // 保存排序
+                categoryList.addEventListener('dragend', function() {
+                    const categories = Array.from(document.querySelectorAll('.category-item')).map(item => {
+                        return item.querySelector('span').textContent;
+                    });
+                    
+                    const userData = app.dataManager.getUserData();
+                    userData.categories = categories;
+                    app.dataManager.saveUserData(userData);
+                    app.renderAllPages();
+                    app.showNotification('类别排序已更新', 'success');
+                });
+            }
+
+            editCategory(index) {
+                const userData = this.dataManager.getUserData();
+                const oldCategory = userData.categories[index];
+                const newCategory = prompt('请输入新的类别名称:', oldCategory);
+                
+                if (newCategory && newCategory.trim()) {
+                    const trimmedCategory = newCategory.trim();
+                    if (!userData.categories.includes(trimmedCategory)) {
+                        userData.categories[index] = trimmedCategory;
+                        
+                        // 更新使用该类别的器材
+                        userData.equipment.forEach(equipment => {
+                            if (equipment.category === oldCategory) {
+                                equipment.category = trimmedCategory;
+                            }
+                        });
+                        
+                        this.dataManager.saveUserData(userData);
+                        this.showCategoryManagementModal();
+                        this.renderAllPages();
+                        this.showNotification('类别编辑成功', 'success');
+                    } else {
+                        this.showNotification('类别已存在', 'error');
+                    }
+                }
+            }
+
+            deleteCategory(index) {
+                if (confirm('确定要删除这个类别吗？使用该类别的器材将保持原类别名称。')) {
+                    const userData = this.dataManager.getUserData();
+                    userData.categories.splice(index, 1);
+                    this.dataManager.saveUserData(userData);
+                    this.showCategoryManagementModal();
+                    this.renderAllPages();
+                    this.showNotification('类别删除成功', 'success');
+                }
+            }
+
+            showAddTaskModal() {
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment;
+                
+                const content = `
+                    <form>
+                        <div class="form-group">
+                            <label for="task-name">任务名称</label>
+                            <input type="text" id="task-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-date">日期</label>
+                            <input type="date" id="task-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-description">描述</label>
+                            <textarea id="task-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="task-status">状态</label>
+                            <select id="task-status" required>
+                                <option value="pending">待处理</option>
+                                <option value="in-progress">进行中</option>
+                                <option value="completed">已完成</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>分配器材</label>
+                            <div style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 1rem;">
+                                ${equipment.length > 0 ? equipment.map(item => `
+                                    <div style="margin-bottom: 0.5rem;">
+                                        <input type="checkbox" id="equip-${item.id}" value="${item.id}">
+                                        <label for="equip-${item.id}">${item.name} (${item.serialNumber || '无序列号'})</label>
+                                    </div>
+                                `).join('') : '<p>暂无可用器材</p>'}
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </form>
+                `;
+
+                this.showModal('添加任务', content, () => {
+                    this.addTask();
+                });
+            }
+
+            addTask() {
+                const name = document.getElementById('task-name').value;
+                const date = document.getElementById('task-date').value;
+                const description = document.getElementById('task-description').value;
+                const status = document.getElementById('task-status').value;
+                
+                // 获取选中的器材
+                const selectedEquipment = [];
+                document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                    if (checkbox.id.startsWith('equip-')) {
+                        selectedEquipment.push(checkbox.value);
+                    }
+                });
+
+                const userData = this.dataManager.getUserData();
+                const newTask = {
+                    id: Date.now().toString(),
+                    name,
+                    date,
+                    description,
+                    status,
+                    equipment: selectedEquipment
+                };
+
+                // 更新器材状态为使用中
+                selectedEquipment.forEach(equipId => {
+                    const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                    if (equipmentIndex > -1) {
+                        const oldStatus = userData.equipment[equipmentIndex].status;
+                        userData.equipment[equipmentIndex].status = 'in-use';
+                        
+                        // 自动记录借用历史
+                        if (oldStatus !== 'in-use') {
+                            const equipment = userData.equipment[equipmentIndex];
+                            const historyRecord = {
+                                id: Date.now().toString(),
+                                equipmentId: equipId,
+                                equipmentName: equipment.name,
+                                action: 'borrow',
+                                timestamp: new Date().toLocaleString('zh-CN'),
+                                user: this.dataManager.currentUser,
+                                note: `分配到任务 "${name}"`
+                            };
+                            userData.history.push(historyRecord);
+                        }
+                    }
+                });
+
+                userData.tasks.push(newTask);
+                this.dataManager.saveUserData(userData);
+                this.renderAllPages();
+                this.showNotification('任务添加成功', 'success');
+            }
+
+            editTask(id) {
+                const userData = this.dataManager.getUserData();
+                const task = userData.tasks.find(t => t.id === id);
+                const equipment = userData.equipment;
+
+                if (task) {
+                    const content = `
+                        <form>
+                            <input type="hidden" id="edit-task-id" value="${task.id}">
+                            <div class="form-group">
+                                <label for="edit-task-name">任务名称</label>
+                                <input type="text" id="edit-task-name" value="${task.name}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-task-date">日期</label>
+                                <input type="date" id="edit-task-date" value="${task.date}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-task-description">描述</label>
+                                <textarea id="edit-task-description" rows="3">${task.description}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-task-status">状态</label>
+                                <select id="edit-task-status" required>
+                                    <option value="pending" ${task.status === 'pending' ? 'selected' : ''}>待处理</option>
+                                    <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''}>进行中</option>
+                                    <option value="completed" ${task.status === 'completed' ? 'selected' : ''}>已完成</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>分配器材</label>
+                                <div style="max-height: 200px; overflow-y: auto; border: 1px solid #ddd; border-radius: 4px; padding: 1rem;">
+                                    ${equipment.length > 0 ? equipment.map(item => `
+                                        <div style="margin-bottom: 0.5rem;">
+                                            <input type="checkbox" id="edit-equip-${item.id}" value="${item.id}" ${task.equipment.includes(item.id) ? 'checked' : ''}>
+                                            <label for="edit-equip-${item.id}">${item.name} (${item.serialNumber || '无序列号'})</label>
+                                        </div>
+                                    `).join('') : '<p>暂无可用器材</p>'}
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary">保存</button>
+                        </form>
+                    `;
+
+                    this.showModal('编辑任务', content, () => {
+                        this.updateTask();
+                    });
+                }
+            }
+
+            updateTask() {
+                const id = document.getElementById('edit-task-id').value;
+                const name = document.getElementById('edit-task-name').value;
+                const date = document.getElementById('edit-task-date').value;
+                const description = document.getElementById('edit-task-description').value;
+                const status = document.getElementById('edit-task-status').value;
+                
+                // 获取选中的器材
+                const selectedEquipment = [];
+                document.querySelectorAll('input[type="checkbox"]:checked').forEach(checkbox => {
+                    if (checkbox.id.startsWith('edit-equip-')) {
+                        selectedEquipment.push(checkbox.value);
+                    }
+                });
+
+                const userData = this.dataManager.getUserData();
+                const taskIndex = userData.tasks.findIndex(t => t.id === id);
+
+                if (taskIndex > -1) {
+                    const oldTask = userData.tasks[taskIndex];
+                    const oldEquipment = oldTask.equipment;
+                    
+                    // 释放不再分配的器材
+                    oldEquipment.forEach(equipId => {
+                        if (!selectedEquipment.includes(equipId)) {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const oldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'available';
+                                
+                                // 自动记录借用历史
+                                if (oldStatus === 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'return',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `从任务 "${name}" 释放`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        }
+                    });
+                    
+                    // 分配新的器材
+                    selectedEquipment.forEach(equipId => {
+                        if (!oldEquipment.includes(equipId)) {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const oldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'in-use';
+                                
+                                // 自动记录借用历史
+                                if (oldStatus !== 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'borrow',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `分配到任务 "${name}"`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        }
+                    });
+                    
+                    // 更新任务
+                    userData.tasks[taskIndex] = {
+                        ...oldTask,
+                        name,
+                        date,
+                        description,
+                        status,
+                        equipment: selectedEquipment
+                    };
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('任务更新成功', 'success');
+                }
+            }
+
+            deleteTask(id) {
+                if (confirm('确定要删除这个任务吗？')) {
+                    const userData = this.dataManager.getUserData();
+                    const task = userData.tasks.find(t => t.id === id);
+                    
+                    // 释放分配给该任务的所有器材
+                    if (task && task.equipment) {
+                        task.equipment.forEach(equipId => {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const oldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'available';
+                                
+                                // 自动记录借用历史
+                                if (oldStatus === 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'return',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `任务 "${task.name}" 被删除，器材释放`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        });
+                    }
+                    
+                    // 删除任务
+                    userData.tasks = userData.tasks.filter(t => t.id !== id);
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('任务删除成功', 'success');
+                }
+            }
+
+            updateTaskStatus(id, status) {
+                const userData = this.dataManager.getUserData();
+                const taskIndex = userData.tasks.findIndex(t => t.id === id);
+
+                if (taskIndex > -1) {
+                    const oldTask = userData.tasks[taskIndex];
+                    const oldStatus = oldTask.status;
+                    
+                    // 更新任务状态
+                    userData.tasks[taskIndex] = {
+                        ...oldTask,
+                        status
+                    };
+                    
+                    // 如果任务完成，释放所有分配的器材
+                    if (status === 'completed') {
+                        oldTask.equipment.forEach(equipId => {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const equipmentOldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'available';
+                                
+                                // 自动记录借用历史
+                                if (equipmentOldStatus === 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'return',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `任务 "${oldTask.name}" 完成，器材释放`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        });
+                    }
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('任务状态更新成功', 'success');
+                }
+            }
+
+            updateEquipmentTask(equipmentId, taskId) {
+                const userData = this.dataManager.getUserData();
+                const equipmentIndex = userData.equipment.findIndex(e => e.id === equipmentId);
+
+                if (equipmentIndex > -1) {
+                    const equipment = userData.equipment[equipmentIndex];
+                    const oldEquipment = { ...equipment };
+                    
+                    // 找到旧任务并移除器材
+                    userData.tasks.forEach(task => {
+                        if (task.equipment && task.equipment.includes(equipmentId)) {
+                            task.equipment = task.equipment.filter(id => id !== equipmentId);
+                            
+                            // 如果旧任务存在，记录归还历史
+                            const historyRecord = {
+                                id: Date.now().toString(),
+                                equipmentId: equipmentId,
+                                equipmentName: equipment.name,
+                                action: 'return',
+                                timestamp: new Date().toLocaleString('zh-CN'),
+                                user: this.dataManager.currentUser,
+                                note: `从任务 "${task.name}" 中移除`
+                            };
+                            userData.history.push(historyRecord);
+                        }
+                    });
+                    
+                    // 如果有新任务，添加器材到新任务
+                    if (taskId) {
+                        const newTask = userData.tasks.find(t => t.id === taskId);
+                        if (newTask) {
+                            if (!newTask.equipment) {
+                                newTask.equipment = [];
+                            }
+                            newTask.equipment.push(equipmentId);
+                            
+                            // 更新器材状态为使用中
+                            userData.equipment[equipmentIndex].status = 'in-use';
+                            
+                            // 记录借出历史
+                            const historyRecord = {
+                                id: Date.now().toString(),
+                                equipmentId: equipmentId,
+                                equipmentName: equipment.name,
+                                action: 'borrow',
+                                timestamp: new Date().toLocaleString('zh-CN'),
+                                user: this.dataManager.currentUser,
+                                note: `分配到任务 "${newTask.name}"`
+                            };
+                            userData.history.push(historyRecord);
+                        }
+                    } else {
+                        // 如果没有任务，更新器材状态为可用
+                        userData.equipment[equipmentIndex].status = 'available';
+                    }
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('器材所属任务更新成功', 'success');
+                }
+            }
+
+            viewTaskDetails(id) {
+                const userData = this.dataManager.getUserData();
+                const task = userData.tasks.find(t => t.id === id);
+                const equipment = userData.equipment;
+                
+                // 分离已分配和未分配的器材
+                const assignedEquipment = task.equipment.map(eqId => userData.equipment.find(e => e.id === eqId)).filter(Boolean);
+                const unassignedEquipment = userData.equipment.filter(e => !task.equipment.includes(e.id));
+
+                if (task) {
+                    const content = `
+                        <div>
+                            <h3>${task.name}</h3>
+                            <p><strong>日期:</strong> ${task.date}</p>
+                            <p><strong>描述:</strong> ${task.description}</p>
+                            <p><strong>状态:</strong> 
+                                <select class="status-select status-${task.status}" data-id="${task.id}" onchange="app.updateTaskStatus('${task.id}', this.value)">
+                                    <option value="pending" ${task.status === 'pending' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">待处理</option>
+                                    <option value="in-progress" ${task.status === 'in-progress' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">进行中</option>
+                                    <option value="completed" ${task.status === 'completed' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">已完成</option>
+                                </select>
+                            </p>
+                            
+                            <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                                <div style="flex: 1;">
+                                    <h4>可用器材</h4>
+                                    <div id="available-equipment" class="dropzone" style="min-height: 300px;">
+                                        ${unassignedEquipment.length > 0 ? unassignedEquipment.map(item => `
+                                            <div class="draggable" draggable="true" data-id="${item.id}" style="padding: 1rem; margin: 0.5rem 0; background-color: #f8f9fa; border: 1px solid #ddd; border-radius: 4px; cursor: grab;">
+                                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                    <span>${item.name} (${item.serialNumber || '无序列号'})</span>
+                                                    <select class="status-select status-${item.status}" data-id="${item.id}" onchange="app.updateEquipmentStatus('${item.id}', this.value)">
+                                                        <option value="available" ${item.status === 'available' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">可用</option>
+                                                        <option value="in-use" ${item.status === 'in-use' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">使用中</option>
+                                                        <option value="maintenance" ${item.status === 'maintenance' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">维护中</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        `).join('') : '<p style="text-align: center; color: #999;">暂无可用器材</p>'}
+                                    </div>
+                                </div>
+                                
+                                <div style="flex: 1;">
+                                    <h4>已分配器材</h4>
+                                    <div id="assigned-equipment" class="dropzone" data-task-id="${task.id}" style="min-height: 300px;">
+                                        ${assignedEquipment.length > 0 ? assignedEquipment.map(item => `
+                                            <div class="draggable" draggable="true" data-id="${item.id}" style="padding: 1rem; margin: 0.5rem 0; background-color: #e3f2fd; border: 1px solid #bbdefb; border-radius: 4px; cursor: grab;">
+                                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                                    <span>${item.name} (${item.serialNumber || '无序列号'})</span>
+                                                    <select class="status-select status-${item.status}" data-id="${item.id}" onchange="app.updateEquipmentStatus('${item.id}', this.value)">
+                                                        <option value="available" ${item.status === 'available' ? 'selected' : ''} style="background-color: #d4edda; color: #155724;">可用</option>
+                                                        <option value="in-use" ${item.status === 'in-use' ? 'selected' : ''} style="background-color: #cce7ff; color: #004085;">使用中</option>
+                                                        <option value="maintenance" ${item.status === 'maintenance' ? 'selected' : ''} style="background-color: #fff3cd; color: #856404;">维护中</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        `).join('') : '<p style="text-align: center; color: #999;">暂无分配器材</p>'}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="margin-top: 2rem; text-align: center;">
+                                <button class="btn btn-primary" onclick="app.saveTaskEquipment('${task.id}')">保存分配</button>
+                            </div>
+                        </div>
+                    `;
+                    this.showModal('任务详情', content);
+                    this.initDragAndDrop();
+                }
+            }
+
+            initDragAndDrop() {
+                // 初始化拖拽功能
+                const draggables = document.querySelectorAll('.draggable');
+                const dropzones = document.querySelectorAll('.dropzone');
+                
+                draggables.forEach(draggable => {
+                    draggable.addEventListener('dragstart', () => {
+                        draggable.classList.add('dragging');
+                    });
+                    
+                    draggable.addEventListener('dragend', () => {
+                        draggable.classList.remove('dragging');
+                    });
+                });
+                
+                dropzones.forEach(dropzone => {
+                    dropzone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.add('active');
+                    });
+                    
+                    dropzone.addEventListener('dragleave', () => {
+                        dropzone.classList.remove('active');
+                    });
+                    
+                    dropzone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.remove('active');
+                        const draggable = document.querySelector('.dragging');
+                        if (draggable) {
+                            dropzone.appendChild(draggable);
+                        }
+                    });
+                });
+            }
+
+            saveTaskEquipment(taskId) {
+                const assignedEquipment = [];
+                const assignedZone = document.getElementById('assigned-equipment');
+                const draggables = assignedZone.querySelectorAll('.draggable');
+                
+                draggables.forEach(draggable => {
+                    assignedEquipment.push(draggable.dataset.id);
+                });
+                
+                const userData = this.dataManager.getUserData();
+                const taskIndex = userData.tasks.findIndex(t => t.id === taskId);
+                
+                if (taskIndex > -1) {
+                    const oldTask = userData.tasks[taskIndex];
+                    const oldEquipment = oldTask.equipment;
+                    
+                    // 释放不再分配的器材
+                    oldEquipment.forEach(equipId => {
+                        if (!assignedEquipment.includes(equipId)) {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const oldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'available';
+                                
+                                // 自动记录借用历史
+                                if (oldStatus === 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'return',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `从任务 "${oldTask.name}" 释放`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        }
+                    });
+                    
+                    // 分配新的器材
+                    assignedEquipment.forEach(equipId => {
+                        if (!oldEquipment.includes(equipId)) {
+                            const equipmentIndex = userData.equipment.findIndex(e => e.id === equipId);
+                            if (equipmentIndex > -1) {
+                                const oldStatus = userData.equipment[equipmentIndex].status;
+                                userData.equipment[equipmentIndex].status = 'in-use';
+                                
+                                // 自动记录借用历史
+                                if (oldStatus !== 'in-use') {
+                                    const equipment = userData.equipment[equipmentIndex];
+                                    const historyRecord = {
+                                        id: Date.now().toString(),
+                                        equipmentId: equipId,
+                                        equipmentName: equipment.name,
+                                        action: 'borrow',
+                                        timestamp: new Date().toLocaleString('zh-CN'),
+                                        user: this.dataManager.currentUser,
+                                        note: `分配到任务 "${oldTask.name}"`
+                                    };
+                                    userData.history.push(historyRecord);
+                                }
+                            }
+                        }
+                    });
+                    
+                    // 更新任务
+                    userData.tasks[taskIndex] = {
+                        ...oldTask,
+                        equipment: assignedEquipment
+                    };
+                    
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.closeModal();
+                    this.showNotification('器材分配更新成功', 'success');
+                }
+            }
+
+            showAddMaintenanceModal() {
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment;
+
+                const content = `
+                    <form>
+                        <div class="form-group">
+                            <label for="maintenance-equipment">器材</label>
+                            <select id="maintenance-equipment" required>
+                                ${equipment.map(item => `<option value="${item.id}">${item.name}</option>`).join('')}
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-date">维护日期</label>
+                            <input type="date" id="maintenance-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-content">维护内容</label>
+                            <textarea id="maintenance-content" rows="3" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-person">维护人员</label>
+                            <input type="text" id="maintenance-person" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="maintenance-status">状态</label>
+                            <select id="maintenance-status" required>
+                                <option value="pending">待处理</option>
+                                <option value="in-progress">进行中</option>
+                                <option value="completed">已完成</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </form>
+                `;
+
+                this.showModal('添加维护记录', content, () => {
+                    this.addMaintenance();
+                });
+            }
+
+            addMaintenance() {
+                const equipmentId = document.getElementById('maintenance-equipment').value;
+                const date = document.getElementById('maintenance-date').value;
+                const content = document.getElementById('maintenance-content').value;
+                const person = document.getElementById('maintenance-person').value;
+                const status = document.getElementById('maintenance-status').value;
+
+                const userData = this.dataManager.getUserData();
+                const equipment = userData.equipment.find(e => e.id === equipmentId);
+
+                if (equipment) {
+                    const newMaintenance = {
+                        id: Date.now().toString(),
+                        equipmentId,
+                        equipmentName: equipment.name,
+                        date,
+                        content,
+                        person,
+                        status
+                    };
+
+                    userData.maintenance.push(newMaintenance);
+                    // 更新器材状态为维护中
+                    const equipmentIndex = userData.equipment.findIndex(e => e.id === equipmentId);
+                    if (equipmentIndex > -1) {
+                        userData.equipment[equipmentIndex].status = 'maintenance';
+                    }
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('维护记录添加成功', 'success');
+                }
+            }
+
+            editMaintenance(id) {
+                const userData = this.dataManager.getUserData();
+                const maintenance = userData.maintenance.find(m => m.id === id);
+                const equipment = userData.equipment;
+
+                if (maintenance) {
+                    const content = `
+                        <form>
+                            <input type="hidden" id="edit-maintenance-id" value="${maintenance.id}">
+                            <div class="form-group">
+                                <label for="edit-maintenance-equipment">器材</label>
+                                <select id="edit-maintenance-equipment" required>
+                                    ${equipment.map(item => `<option value="${item.id}" ${maintenance.equipmentId === item.id ? 'selected' : ''}>${item.name}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-maintenance-date">维护日期</label>
+                                <input type="date" id="edit-maintenance-date" value="${maintenance.date}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-maintenance-content">维护内容</label>
+                                <textarea id="edit-maintenance-content" rows="3" required>${maintenance.content}</textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-maintenance-person">维护人员</label>
+                                <input type="text" id="edit-maintenance-person" value="${maintenance.person}" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="edit-maintenance-status">状态</label>
+                                <select id="edit-maintenance-status" required>
+                                    <option value="pending" ${maintenance.status === 'pending' ? 'selected' : ''}>待处理</option>
+                                    <option value="in-progress" ${maintenance.status === 'in-progress' ? 'selected' : ''}>进行中</option>
+                                    <option value="completed" ${maintenance.status === 'completed' ? 'selected' : ''}>已完成</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary">保存</button>
+                        </form>
+                    `;
+
+                    this.showModal('编辑维护记录', content, () => {
+                        this.updateMaintenance();
+                    });
+                }
+            }
+
+            updateMaintenance() {
+                const id = document.getElementById('edit-maintenance-id').value;
+                const equipmentId = document.getElementById('edit-maintenance-equipment').value;
+                const date = document.getElementById('edit-maintenance-date').value;
+                const content = document.getElementById('edit-maintenance-content').value;
+                const person = document.getElementById('edit-maintenance-person').value;
+                const status = document.getElementById('edit-maintenance-status').value;
+
+                const userData = this.dataManager.getUserData();
+                const maintenanceIndex = userData.maintenance.findIndex(m => m.id === id);
+                const equipment = userData.equipment.find(e => e.id === equipmentId);
+
+                if (maintenanceIndex > -1 && equipment) {
+                    userData.maintenance[maintenanceIndex] = {
+                        ...userData.maintenance[maintenanceIndex],
+                        equipmentId,
+                        equipmentName: equipment.name,
+                        date,
+                        content,
+                        person,
+                        status
+                    };
+                    // 如果维护完成，更新器材状态为可用
+                    if (status === 'completed') {
+                        const equipmentIndex = userData.equipment.findIndex(e => e.id === equipmentId);
+                        if (equipmentIndex > -1) {
+                            userData.equipment[equipmentIndex].status = 'available';
+                        }
+                    }
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('维护记录更新成功', 'success');
+                }
+            }
+
+            deleteMaintenance(id) {
+                if (confirm('确定要删除这个维护记录吗？')) {
+                    const userData = this.dataManager.getUserData();
+                    userData.maintenance = userData.maintenance.filter(m => m.id !== id);
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('维护记录删除成功', 'success');
+                }
+            }
+
+            showAddUserModal() {
+                const content = `
+                    <form>
+                        <div class="form-group">
+                            <label for="user-name">用户名</label>
+                            <input type="text" id="user-name" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary">添加</button>
+                    </form>
+                `;
+
+                this.showModal('添加用户', content, () => {
+                    this.addUser();
+                });
+            }
+
+            addUser() {
+                const userName = document.getElementById('user-name').value;
+                if (this.dataManager.addUser(userName)) {
+                    this.renderAllPages();
+                    this.showNotification('用户添加成功', 'success');
+                } else {
+                    this.showNotification('用户名已存在', 'error');
+                }
+            }
+
+            switchUser(user) {
+                this.dataManager.switchUser(user);
+                this.renderAllPages();
+                this.showNotification(`已切换到用户 ${user}`, 'success');
+            }
+
+            deleteUser(user) {
+                if (confirm(`确定要删除用户 ${user} 吗？`)) {
+                    if (this.dataManager.deleteUser(user)) {
+                        this.renderAllPages();
+                        this.showNotification('用户删除成功', 'success');
+                    } else {
+                        this.showNotification('无法删除管理员用户', 'error');
+                    }
+                }
+            }
+
+
+
+            deleteHistory(id) {
+                if (confirm('确定要删除这个借用记录吗？')) {
+                    const userData = this.dataManager.getUserData();
+                    userData.history = userData.history.filter(h => h.id !== id);
+                    this.dataManager.saveUserData(userData);
+                    this.renderAllPages();
+                    this.showNotification('借用记录删除成功', 'success');
+                }
+            }
+
+            exportData() {
+                const data = this.dataManager.loadData();
+                const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `equipment-system-data-${new Date().toISOString().split('T')[0]}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                this.showNotification('数据导出成功', 'success');
+            }
+
+            importData(file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const data = JSON.parse(e.target.result);
+                        localStorage.setItem('equipmentSystem', JSON.stringify(data));
+                        this.dataManager.loadData();
+                        this.renderAllPages();
+                        this.showNotification('数据导入成功', 'success');
+                    } catch (error) {
+                        this.showNotification('数据导入失败，请检查文件格式', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            }
+
+            showUserMenu() {
+                const data = this.dataManager.loadData();
+                const users = data.users;
+                const content = `
+                    <div>
+                        <h3>选择用户</h3>
+                        <ul style="list-style: none; padding: 0;">
+                            ${users.map(user => `
+                                <li style="margin: 0.5rem 0;">
+                                    <button class="btn btn-primary" style="width: 100%;" onclick="app.switchUser('${user}')">${user}</button>
+                                </li>
+                            `).join('')}
+                        </ul>
+                        <button class="btn btn-secondary" style="margin-top: 1rem; width: 100%;" onclick="app.showAddUserModal()">添加用户</button>
+                    </div>
+                `;
+                this.showModal('用户管理', content);
+            }
+
+            // 辅助方法
+            getStatusText(status) {
+                const statusMap = {
+                    'available': '可用',
+                    'in-use': '使用中',
+                    'maintenance': '维护中',
+                    'pending': '待处理',
+                    'in-progress': '进行中',
+                    'completed': '已完成'
+                };
+                return statusMap[status] || status;
+            }
+
+            showNotification(message, type = 'success') {
+                const notification = document.createElement('div');
+                notification.className = `notification ${type}`;
+                notification.textContent = message;
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.animation = 'slideInRight 0.3s ease reverse';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+        }
+
+        // 初始化应用
+        const app = new EquipmentSystem();
+    </script>
+</body>
+</html>
